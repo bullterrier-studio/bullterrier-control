@@ -87,6 +87,15 @@ class Chain[S]:
         """
         return self._apply("integrate", rate=rate)
 
+    def posterise(self, *, levels: int = 4) -> S:
+        """A signal that rounds its input, taken as 0 to 1, to the nearest of `levels` evenly spaced values from 0 to 1.
+
+        Args:
+            levels: count, 2 to 1000, default 4. How many evenly spaced values from 0 to 1 the output takes, 2 to 1000:
+                2 gives only 0 and 1, 5 gives 0, 0.25, 0.5, 0.75 and 1. Raising it makes the steps finer.
+        """
+        return self._apply("posterise", levels=levels)
+
     def remap(self, *, low: float = 0.0, high: float = 1.0, ease: str = "linear") -> S:
         """A signal that puts its input, taken as 0 to 1, onto the range from `low` to `high`, bent by an ease.
 
@@ -149,3 +158,12 @@ class Chain[S]:
                 sample. Raising it is more exact and slower.
         """
         return self._apply("spring", frequency=frequency, damping=damping, rate=rate)
+
+    def wrap(self, *, period: float = 1.0) -> S:
+        """A signal that is its input modulo `period`: the remainder after taking away whole periods, never negative.
+
+        Args:
+            period: ratio, 0.001 to 1e+06, default 1.0. The input is taken modulo this, 0.001 to 1000000 (in the input's
+                own unit): the output is from 0 to just under it. Raising it wraps less often.
+        """
+        return self._apply("wrap", period=period)

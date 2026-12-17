@@ -20,6 +20,22 @@ def beats(*, grid: Grid | Mapping[str, object], division: int = 1) -> tuple[Even
             halfway between neighbouring beats, 4 adds three, and so on. Raising it gives a finer pulse.
     """
 
+def choose(
+    *, events: Sequence[Event | Mapping[str, object]], options: int = 2, label: str = "", seed: int = 0
+) -> Signal:
+    """A signal that is an option number from 0 to `options` - 1, drawn anew at each event and never the same twice in a
+    row.
+
+    Args:
+        events: required. Events: a list of {t, strength, duration, label, pitch}, as in a bundle, in any order (checked
+            into time order).
+        options: count, 1 to 1000, default 2. How many options to choose from, 1 to 1000: the value is a whole number
+            below it. 1 never changes.
+        label: default ''. Only events with this label draw a new option; empty takes every event, unlabelled ones too.
+        seed: count, 0 to 4294967295, default 0. Which sequence, 0 to 4294967295: the same seed gives the same choices
+            on every machine; another seed gives other ones.
+    """
+
 def clip(signal: Signal, /, *, low: float = 0.0, high: float = 1.0) -> Signal:
     """A signal that follows its input but never leaves the range from `low` to `high`.
 
@@ -224,6 +240,14 @@ def normalise(*, series: Series | Mapping[str, object], lower: float = 0.05, upp
             loud end; above `lower`.
     """
 
+def posterise(signal: Signal, /, *, levels: int = 4) -> Signal:
+    """A signal that rounds its input, taken as 0 to 1, to the nearest of `levels` evenly spaced values from 0 to 1.
+
+    Args:
+        levels: count, 2 to 1000, default 4. How many evenly spaced values from 0 to 1 the output takes, 2 to 1000: 2
+            gives only 0 and 1, 5 gives 0, 0.25, 0.5, 0.75 and 1. Raising it makes the steps finer.
+    """
+
 def quantize(
     *, events: Sequence[Event | Mapping[str, object]], grid: Grid | Mapping[str, object], division: int = 1
 ) -> tuple[Event, ...]:
@@ -364,6 +388,14 @@ def window(
         first: count, 0 to 10000, default 0. How many events to keep, 0 to 10000: the first this many in time order of
             the events left by `start` and `end` (the range is applied first). Raising it keeps more; 0 (the default)
             keeps all of them.
+    """
+
+def wrap(signal: Signal, /, *, period: float = 1.0) -> Signal:
+    """A signal that is its input modulo `period`: the remainder after taking away whole periods, never negative.
+
+    Args:
+        period: ratio, 0.001 to 1e+06, default 1.0. The input is taken modulo this, 0.001 to 1000000 (in the input's own
+            unit): the output is from 0 to just under it. Raising it wraps less often.
     """
 
 def __getattr__(name: str) -> Registered: ...

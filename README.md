@@ -33,7 +33,7 @@ is up to you. Music software calls this automation or modulation, animation tool
 <table>
   <tr>
     <td width="33%" valign="top"><b>Read at any moment</b><br>A signal has a value at every time. <code>sample(times)</code> takes a number or an array of seconds, in any order, and returns values in the same shape. No clock, no frames.</td>
-    <td width="33%" valign="top"><b>Sources, shapers and operations</b><br>Keyframes, LFOs, envelopes, steps, noise and latches make signals; slew, follow, spring, integrate, repeat, gate, hold, remap, delay and clip shape them; select, thin, window, quantize and more prepare events and series. Signals combine with <code>+</code>, <code>-</code>, <code>*</code>, <code>minimum</code> and <code>maximum</code>.</td>
+    <td width="33%" valign="top"><b>Sources, shapers and operations</b><br>Keyframes, LFOs, envelopes, steps, noise, latches and choices make signals; slew, follow, spring, integrate, repeat, gate, hold, remap, delay, clip, posterise and wrap shape them; select, thin, window, quantize and more prepare events and series. Signals combine with <code>+</code>, <code>-</code>, <code>*</code>, <code>minimum</code> and <code>maximum</code>.</td>
     <td width="33%" valign="top"><b>Deterministic</b><br>The same inputs and seed give the same values, whatever the order or number of earlier reads. Noise is the same on every machine.</td>
   </tr>
   <tr>
@@ -211,6 +211,7 @@ unit and range. A shaper of your own goes into a chain with `signal.pipe(btc.lib
 | `steps` | source | A list of values held one step each, repeating, per second or per beat |
 | `noise` | source | Seeded random values, held, joined by lines or eased |
 | `latch` | source | One value until the first event with a label, another from then on |
+| `choose` | source | One of n options, drawn anew at each event and never the same twice in a row |
 | `constant` | source | One value at every time |
 | `slew` | shaper | Follows its input but climbs and falls no faster than allowed |
 | `follow` | shaper | Chases its input with its own attack and release times (equal times smooth) |
@@ -222,6 +223,8 @@ unit and range. A shaper of your own goes into a chain with `signal.pipe(btc.lib
 | `integrate` | shaper | Adds its input up over time: a speed becomes a position or a phase |
 | `spring` | shaper | Follows its input like a mass on a spring: it overshoots and rings, or glides in |
 | `clip` | shaper | Follows its input but never leaves a range |
+| `posterise` | shaper | Rounds a 0 to 1 input to n evenly spaced levels |
+| `wrap` | shaper | Takes its input modulo a period: a position on a circle |
 
 **Operations** make data from data: they prepare events and series before they become signals. They are in `btc.lib` too,
 called with keyword inputs (`btc.lib.thin(events=kicks, gap=0.25)`), and give events or a series back.
@@ -324,8 +327,8 @@ bt-control schema                    # the JSON Schema of a bundle, for tools in
 ## Status
 
 Pre-alpha, not on PyPI. The formats, patch files, the command line (`validate`, `schema`, `list`, `sample`, `plot`)
-and the core exist, with the sources `constant`, `keyframes`, `envelope`, `latch`,
-`lfo`, `steps` and `noise`, the shapers `clip`, `delay`, `follow`, `gate`, `hold`, `integrate`, `remap`, `repeat`, `slew` and `spring`, and the operations
+and the core exist, with the sources `constant`, `keyframes`, `choose`, `envelope`, `latch`,
+`lfo`, `steps` and `noise`, the shapers `clip`, `delay`, `follow`, `gate`, `hold`, `integrate`, `posterise`, `remap`, `repeat`, `slew`, `spring` and `wrap`, and the operations
 `beats`, `every`, `normalise`, `quantize`, `select`, `shift`, `thin` and `window`.
 
 ## Development

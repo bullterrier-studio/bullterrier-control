@@ -288,3 +288,27 @@ signal = lib.envelope(events=[{"t": t} for t in cycles], decay=0.25)
 | 4.5 | 1.0 | loop time 0.5, the first kick |
 | 7.9 | 1.0 | loop time 3.9, the second kick |
 | 8.0 | 0.6703200460356393 | loop time 4 = loop time 0 again: the same value, so the loop closes without a jump |
+
+## 11. A new palette each bar
+
+Bars start at 2, 4, 6 and 8 s. Each bar should switch the look to a palette, and never to the one it already has. Two
+palettes make the order plain: every bar flips it. With more (`options=5`) the order is a seeded random one, but a bar
+still never repeats its neighbour.
+
+```python
+from bullterrier_control import lib
+
+bars = [{"t": t} for t in (2.0, 4.0, 6.0, 8.0)]
+signal = lib.choose(events=bars, options=2, seed=21)
+```
+
+| t (s) | value | by hand |
+|---|---|---|
+| 0.0 | 0 | before the first bar: palette 0 |
+| 2.0 | 1 | the first bar: any palette but 0, and with two that is 1 |
+| 3.0 | 1 | held through the bar |
+| 4.0 | 0 | the second bar: any palette but 1 |
+| 6.0 | 1 | the third bar |
+| 9.0 | 0 | the fourth bar, held to the end |
+
+The consumer (video): `palette = PALETTES[int(value)]`. A `posterise` of a colour ramp's position lands the ramp on a stop.

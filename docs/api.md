@@ -311,7 +311,30 @@ let params = noise::Params { rate: 4.0, seed: 7, shape: noise::Shape::Smooth, ..
 let drift = lib::noise(params)?;
 ```
 
-## 9. Your own shaper (a plugin)
+## 9. Round, wrap and choose
+
+`posterise` rounds a 0 to 1 signal to n evenly spaced levels (a colour ramp then lands on a stop); `wrap` takes a signal
+modulo a period (an integral becomes a phase); `choose` is a source: one of n options, drawn at each event, never the
+same twice in a row, as a whole number to use as an index.
+
+```python
+import bullterrier_control as btc
+
+bars = btc.events([2.0, 4.0, 6.0, 8.0])
+palette = btc.lib.choose(events=bars, options=5, seed=21)  # 0 before the first bar, then a new index each bar
+steps = btc.lib.lfo(rate=0.25).posterise(levels=5)  # 0, 0.25, 0.5, 0.75 or 1
+phase = btc.lib.constant(value=0.3).integrate().wrap(period=1.0)  # 0.3 t, back to 0 each time it reaches 1
+held = palette.sample([1.0, 3.0, 5.0, 7.0, 9.0]).tolist()
+assert all(a != b for a, b in zip(held, held[1:]))  # a new palette every bar
+```
+
+```rust
+// implemented (doctests of `Signal::posterise`, `Signal::wrap` and `choose::Params::source`)
+let steps = lfo.posterise(posterise::Params { levels: 5 })?;
+let phase = position.wrap(wrap::Params { period: 1.0 })?;
+```
+
+## 10. Your own shaper (a plugin)
 
 A shaper is a function from a signal to a signal with declared parameters. `pipe` puts any shaper, built-in or yours,
 into a chain. (A package of shapers names its module as an entry point and they appear in `btc.lib`; here the shaper is
@@ -406,7 +429,7 @@ assert_eq!(integral.sample(&[0.0, 0.15, 2.55])?, [0.1, 0.2, 2.6]);
 The derive names the crate `bullterrier_control` in the code it writes, so a dependency renamed in `Cargo.toml` breaks it.
 Rename the path in the source instead (`use bullterrier_control as btc;`), which works.
 
-## 10. The same look as a file (the extra)
+## 11. The same look as a file (the extra)
 
 A patch names sources, shapers and operations and their values, one table per node (`docs/formats.md`, "Patch"). It
 builds the same signals, against a bundle of measured data. A graph built in code through the registry saves as a

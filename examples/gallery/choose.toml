@@ -1,0 +1,9 @@
+# choose: one of four options drawn at each bar line (1 s apart), never the same twice in a row
+format = "bullterrier-control/patch"
+version = 1
+
+[choose]
+use = "choose"
+events = [{ t = 0.5 }, { t = 1.0 }, { t = 1.5 }, { t = 2.0 }, { t = 2.5 }, { t = 3.0 }]
+options = 4
+seed = 7

@@ -1,0 +1,14 @@
+# posterise: a slow ramp rounded to five levels, so it climbs in steps of 0.25
+format = "bullterrier-control/patch"
+version = 1
+
+# a triangle wave, for the shaper to work on; the picture shows it beside the result
+[input]
+use = "lfo"
+shape = "triangle"
+rate = 0.5
+
+[posterise]
+use = "posterise"
+signal = "input"
+levels = 5

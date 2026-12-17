@@ -1,0 +1,14 @@
+# wrap: a triangle wave from 0 to 1 taken modulo 0.4, so it falls back to 0 each time it reaches 0.4
+format = "bullterrier-control/patch"
+version = 1
+
+# a triangle wave, for the shaper to work on; the picture shows it beside the result
+[input]
+use = "lfo"
+shape = "triangle"
+rate = 0.5
+
+[wrap]
+use = "wrap"
+signal = "input"
+period = 0.4

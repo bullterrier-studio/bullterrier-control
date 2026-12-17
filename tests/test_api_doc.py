@@ -21,6 +21,7 @@ TASKS = [
     "Combine",
     "A beat grid and a tempo-synced wobble",
     "Seeded noise",
+    "Round, wrap and choose",
     "Your own shaper (a plugin)",
     "The same look as a file (the extra)",
 ]
@@ -38,7 +39,7 @@ def blocks(language: str, text: str = TEXT) -> list[str]:
 PYTHON = [(title, block) for title, body in sections().items() for block in blocks("python", body)]
 
 
-def test_the_page_has_the_ten_tasks_in_order():
+def test_the_page_has_the_eleven_tasks_in_order():
     assert list(sections()) == TASKS
 
 

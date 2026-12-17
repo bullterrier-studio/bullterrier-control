@@ -158,7 +158,7 @@ BEFORE_THE_CHANGE = np.concatenate([np.linspace(0, 2.9, 30), [2.99, 2.9995, 2.99
 @pytest.mark.parametrize("name", SHAPERS)
 def test_every_shaper_is_causal_what_comes_later_in_its_input_never_changes_an_earlier_output(name):
     unchanged = make(name, SAMPLE_INPUTS, {}, tail=0.0)
-    changed = make(name, SAMPLE_INPUTS, {}, tail=7.0)
+    changed = make(name, SAMPLE_INPUTS, {}, tail=7.5)
     assert changed.sample(BEFORE_THE_CHANGE).tolist() == unchanged.sample(BEFORE_THE_CHANGE).tolist()
     # the test can fail: after the change the two outputs do differ
     later = np.array([CHANGE_AT + 1.0, 8.0])
